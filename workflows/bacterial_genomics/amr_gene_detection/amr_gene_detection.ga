@@ -1,6 +1,6 @@
 {
     "a_galaxy_workflow": "true",
-    "annotation": "Antimicrobial resistance gene detection from assembled bacterial genomes",
+    "annotation": "This workflow performs antimicrobial resistance and virulence gene detection from assembled bacterial genomes and generates hAMRonize, argNorm, MultiQC, and ToolDistillator outputs.",
     "comments": [],
     "creator": [
         {
@@ -29,6 +29,11 @@
             "class": "Person",
             "identifier": "https://orcid.org/0009-0005-6834-4058",
             "name": "Hugo Lefeuvre"
+        },
+        {
+            "class": "Person",
+            "identifier": "https://orcid.org/0000-0001-9852-1987",
+            "name": "B\u00e9r\u00e9nice Batut"
         }
     ],
     "format-version": "0.1",
@@ -85,7 +90,7 @@
                 "top": 558.6704415094413
             },
             "tool_id": null,
-            "tool_state": "{\"validators\": [], \"restrictOnConnections\": true, \"parameter_type\": \"text\", \"optional\": false}",
+            "tool_state": "{\"multiple\": false, \"validators\": [], \"restrictOnConnections\": true, \"parameter_type\": \"text\", \"optional\": false}",
             "tool_version": null,
             "type": "parameter_input",
             "uuid": "f9a2fabf-4c0a-4ff2-8588-30ca77501dce",
@@ -112,7 +117,7 @@
                 "top": 689.5284373740731
             },
             "tool_id": null,
-            "tool_state": "{\"validators\": [], \"restrictOnConnections\": true, \"parameter_type\": \"text\", \"optional\": false}",
+            "tool_state": "{\"multiple\": false, \"validators\": [], \"restrictOnConnections\": true, \"parameter_type\": \"text\", \"optional\": false}",
             "tool_version": null,
             "type": "parameter_input",
             "uuid": "ef73bbee-433b-41fb-a20f-a9d6937ef94f",
@@ -139,7 +144,7 @@
                 "top": 861.4005127500234
             },
             "tool_id": null,
-            "tool_state": "{\"validators\": [], \"restrictOnConnections\": true, \"parameter_type\": \"text\", \"optional\": false}",
+            "tool_state": "{\"multiple\": false, \"validators\": [], \"restrictOnConnections\": true, \"parameter_type\": \"text\", \"optional\": false}",
             "tool_version": null,
             "type": "parameter_input",
             "uuid": "b2116f39-b5bb-48bb-b346-f7688a6ad908",
@@ -166,7 +171,7 @@
                 "top": 1108.1236680402662
             },
             "tool_id": null,
-            "tool_state": "{\"validators\": [], \"restrictOnConnections\": true, \"parameter_type\": \"text\", \"optional\": false}",
+            "tool_state": "{\"multiple\": false, \"validators\": [], \"restrictOnConnections\": true, \"parameter_type\": \"text\", \"optional\": false}",
             "tool_version": null,
             "type": "parameter_input",
             "uuid": "dc226880-eb76-4588-a823-6ed24e0947ab",
@@ -193,7 +198,7 @@
                 "top": 1243.2091917029875
             },
             "tool_id": null,
-            "tool_state": "{\"validators\": [], \"restrictOnConnections\": true, \"parameter_type\": \"text\", \"optional\": false}",
+            "tool_state": "{\"multiple\": false, \"validators\": [], \"restrictOnConnections\": true, \"parameter_type\": \"text\", \"optional\": false}",
             "tool_version": null,
             "type": "parameter_input",
             "uuid": "5777ef56-176c-46f8-a597-9b5c3cc30666",
@@ -587,8 +592,8 @@
                 }
             ],
             "position": {
-                "left": 896.9776795276849,
-                "top": 435.8350732453179
+                "left": 866.2512528670633,
+                "top": 334.6473295146191
             },
             "post_job_actions": {
                 "RenameDatasetActionreport": {
@@ -628,10 +633,102 @@
             ]
         },
         "9": {
+            "annotation": "",
+            "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/hamronize_summarize/hamronize_summarize/1.1.4+galaxy0",
+            "errors": null,
+            "id": 9,
+            "input_connections": {
+                "reports": {
+                    "id": 6,
+                    "output_name": "resfinder"
+                }
+            },
+            "inputs": [],
+            "label": null,
+            "name": "hamronize summarize:",
+            "outputs": [
+                {
+                    "name": "output",
+                    "type": "tabular"
+                }
+            ],
+            "position": {
+                "left": 899.2021156077013,
+                "top": 138.06210931797108
+            },
+            "post_job_actions": {},
+            "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/hamronize_summarize/hamronize_summarize/1.1.4+galaxy0",
+            "tool_shed_repository": {
+                "changeset_revision": "88045b4d5597",
+                "name": "hamronize_summarize",
+                "owner": "iuc",
+                "tool_shed": "toolshed.g2.bx.psu.edu"
+            },
+            "tool_state": "{\"reports\": {\"__class__\": \"ConnectedValue\"}, \"summary_type\": \"tsv\", \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
+            "tool_version": "1.1.4+galaxy0",
+            "type": "tool",
+            "uuid": "9033d6df-437f-490e-9c9f-e5b8bda25822",
+            "when": null,
+            "workflow_outputs": [
+                {
+                    "label": "hAMRonized StarAMR ResFinder output",
+                    "output_name": "output",
+                    "uuid": "9acd3380-4dfb-4c40-9383-59acf2b1dbfd"
+                }
+            ]
+        },
+        "10": {
+            "annotation": "",
+            "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/argnorm/argnorm/1.1.0+galaxy0",
+            "errors": null,
+            "id": 10,
+            "input_connections": {
+                "input": {
+                    "id": 7,
+                    "output_name": "amrfinderplus_report"
+                }
+            },
+            "inputs": [],
+            "label": null,
+            "name": "argNorm",
+            "outputs": [
+                {
+                    "name": "output",
+                    "type": "tsv"
+                }
+            ],
+            "position": {
+                "left": 990.6270757101768,
+                "top": 1261.0027403543613
+            },
+            "post_job_actions": {},
+            "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/argnorm/argnorm/1.1.0+galaxy0",
+            "tool_shed_repository": {
+                "changeset_revision": "9125d3f45f4d",
+                "name": "argnorm",
+                "owner": "iuc",
+                "tool_shed": "toolshed.g2.bx.psu.edu"
+            },
+            "tool_state": "{\"choose_tool\": {\"tool\": \"amrfinderplus\", \"__current_case__\": 4}, \"input\": {\"__class__\": \"ConnectedValue\"}, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
+            "tool_version": "1.1.0+galaxy0",
+            "type": "tool",
+            "uuid": "b7923a48-71c0-46e1-b34e-44c6167d4721",
+            "when": null,
+            "workflow_outputs": [
+                {
+                    "label": "argNorm on AMRfinderplus acquired resistance",
+                    "output_name": "output",
+                    "uuid": "37a2b844-4869-4f7c-8093-8d97ba587bbc"
+                }
+            ]
+        },
+        "11": {
             "annotation": "Rename the ABRicate '#FILE' header to 'FILE' so MultiQC reads it as the table header. Works on header-only reports (no genes found).",
             "content_id": "toolshed.g2.bx.psu.edu/repos/bgruening/text_processing/tp_replace_in_line/9.11+galaxy0",
             "errors": null,
-            "id": 9,
+            "id": 11,
             "input_connections": {
                 "infile": {
                     "id": 8,
@@ -667,11 +764,11 @@
             "when": null,
             "workflow_outputs": []
         },
-        "10": {
+        "12": {
             "annotation": "ToolDistillator extracts results from tools and creates a JSON file for each tool",
             "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/tooldistillator/tooldistillator/1.0.7+galaxy0",
             "errors": null,
-            "id": 10,
+            "id": 12,
             "input_connections": {
                 "tool_section|tools_0|select_tool|input": {
                     "id": 8,
@@ -768,11 +865,57 @@
                 }
             ]
         },
-        "11": {
+        "13": {
             "annotation": "",
-            "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.35+galaxy5",
+            "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/argnorm/argnorm/1.1.0+galaxy0",
             "errors": null,
-            "id": 11,
+            "id": 13,
+            "input_connections": {
+                "input": {
+                    "id": 9,
+                    "output_name": "output"
+                }
+            },
+            "inputs": [],
+            "label": null,
+            "name": "argNorm",
+            "outputs": [
+                {
+                    "name": "output",
+                    "type": "tsv"
+                }
+            ],
+            "position": {
+                "left": 1268.5406636814653,
+                "top": 83.05750817926601
+            },
+            "post_job_actions": {},
+            "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/argnorm/argnorm/1.1.0+galaxy0",
+            "tool_shed_repository": {
+                "changeset_revision": "9125d3f45f4d",
+                "name": "argnorm",
+                "owner": "iuc",
+                "tool_shed": "toolshed.g2.bx.psu.edu"
+            },
+            "tool_state": "{\"choose_tool\": {\"tool\": \"hamronization\", \"__current_case__\": 6, \"hamronized\": false}, \"input\": {\"__class__\": \"ConnectedValue\"}, \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
+            "tool_uuid": null,
+            "tool_version": "1.1.0+galaxy0",
+            "type": "tool",
+            "uuid": "307571f9-ff08-4c4a-b336-3ef660ae2e41",
+            "when": null,
+            "workflow_outputs": [
+                {
+                    "label": "argNorm on hAMRonized StarAMR ResFinder output",
+                    "output_name": "output",
+                    "uuid": "dc6dfa04-1848-4569-acd4-0b67a3e71a2c"
+                }
+            ]
+        },
+        "14": {
+            "annotation": "",
+            "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.35+galaxy6",
+            "errors": null,
+            "id": 14,
             "input_connections": {
                 "results_0|software_cond|input": {
                     "id": 6,
@@ -799,7 +942,7 @@
                     "output_name": "mutation_all_report"
                 },
                 "results_6|software_cond|input": {
-                    "id": 9,
+                    "id": 11,
                     "output_name": "outfile"
                 }
             },
@@ -822,8 +965,8 @@
                 }
             ],
             "position": {
-                "left": 1467.7344906405215,
-                "top": 216.01291805145792
+                "left": 1481.170698592467,
+                "top": 399.78276767021566
             },
             "post_job_actions": {
                 "TagDatasetActionhtml_report": {
@@ -834,16 +977,16 @@
                     "output_name": "html_report"
                 }
             },
-            "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.35+galaxy5",
+            "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/multiqc/multiqc/1.35+galaxy6",
             "tool_shed_repository": {
-                "changeset_revision": "94b6bea727ae",
+                "changeset_revision": "ca7fced90f71",
                 "name": "multiqc",
                 "owner": "iuc",
                 "tool_shed": "toolshed.g2.bx.psu.edu"
             },
             "tool_state": "{\"comment\": \"\", \"export\": false, \"flat\": false, \"image_content_input\": {\"__class__\": \"RuntimeValue\"}, \"png_plots\": false, \"results\": [{\"__index__\": 0, \"software_cond\": {\"software\": \"custom_content\", \"__current_case__\": 56, \"plot_type\": \"table\", \"section_name\": \"Staramr detailed summary\", \"title\": null, \"description\": null, \"xlab\": null, \"ylab\": null, \"input\": {\"__class__\": \"ConnectedValue\"}}}, {\"__index__\": 1, \"software_cond\": {\"software\": \"custom_content\", \"__current_case__\": 56, \"plot_type\": \"table\", \"section_name\": \"Staramr resfinder\", \"title\": null, \"description\": null, \"xlab\": null, \"ylab\": null, \"input\": {\"__class__\": \"ConnectedValue\"}}}, {\"__index__\": 2, \"software_cond\": {\"software\": \"custom_content\", \"__current_case__\": 56, \"plot_type\": \"table\", \"section_name\": \"Staramr plasmidfinder\", \"title\": null, \"description\": null, \"xlab\": null, \"ylab\": null, \"input\": {\"__class__\": \"ConnectedValue\"}}}, {\"__index__\": 3, \"software_cond\": {\"software\": \"custom_content\", \"__current_case__\": 56, \"plot_type\": \"table\", \"section_name\": \"Staramr pointfinder \", \"title\": null, \"description\": null, \"xlab\": null, \"ylab\": null, \"input\": {\"__class__\": \"ConnectedValue\"}}}, {\"__index__\": 4, \"software_cond\": {\"software\": \"custom_content\", \"__current_case__\": 56, \"plot_type\": \"table\", \"section_name\": \"AMRFinderPlus report\", \"title\": null, \"description\": null, \"xlab\": null, \"ylab\": null, \"input\": {\"__class__\": \"ConnectedValue\"}}}, {\"__index__\": 5, \"software_cond\": {\"software\": \"custom_content\", \"__current_case__\": 56, \"plot_type\": \"table\", \"section_name\": \"ARMFinderPlus mutation\", \"title\": null, \"description\": null, \"xlab\": null, \"ylab\": null, \"input\": {\"__class__\": \"ConnectedValue\"}}}, {\"__index__\": 6, \"software_cond\": {\"software\": \"custom_content\", \"__current_case__\": 56, \"plot_type\": \"table\", \"section_name\": \"ABRicate virulence\", \"title\": null, \"description\": null, \"xlab\": null, \"ylab\": null, \"input\": {\"__class__\": \"ConnectedValue\"}}}], \"title\": \"\", \"__page__\": 0, \"__rerun_remap_job_id__\": null}",
             "tool_uuid": null,
-            "tool_version": "1.35+galaxy5",
+            "tool_version": "1.35+galaxy6",
             "type": "tool",
             "uuid": "fe04fa42-4566-45a5-8a3e-065425c80dfa",
             "when": null,
@@ -855,14 +998,14 @@
                 }
             ]
         },
-        "12": {
+        "15": {
             "annotation": "ToolDistillator summarize groups all JSON file into a unique JSON file",
             "content_id": "toolshed.g2.bx.psu.edu/repos/iuc/tooldistillator_summarize/tooldistillator_summarize/1.0.7+galaxy0",
             "errors": null,
-            "id": 12,
+            "id": 15,
             "input_connections": {
                 "summarize_data": {
-                    "id": 10,
+                    "id": 12,
                     "output_name": "output_json"
                 }
             },
@@ -928,7 +1071,6 @@
         "AMR",
         "AMR-detection"
     ],
-    "uuid": "c2c76ace-c2c3-450e-b879-b9e420f811f0",
-    "version": 1,
-    "release": "1.1.10"
+    "uuid": "3e6e9c81-3298-4741-812c-a9965c21c44e",
+    "version": 2
 }
